@@ -47,8 +47,8 @@
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": -6.4851,
-      "longitude": -76.3617
+      "latitude": -6.485278963406318,
+      "longitude": -76.37385712536388
     },
     "openingHoursSpecification": [
       {
@@ -139,11 +139,11 @@
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{
-      --dark:#080c10;--dark2:#0e1620;--dark3:#131d2a;
-      --green:#1a4a16;--green2:#235c1c;
-      --gold:#c9a84c;--gold2:#e8c46a;
-      --lime:#9dd900;--lime2:#b8f000;
-      --white:#f0f4f8;--muted:#6a7d90;
+      --dark:#0a0a0a;--dark2:#111111;--dark3:#1a1a1a;
+      --green:#5c1010;--green2:#7d1515;
+      --gold:#c0392b;--gold2:#e74c3c;
+      --lime:#ff6b6b;--lime2:#ff8a80;
+      --white:#f2f2f2;--muted:#888888;
       --space-1:8px;--space-2:16px;--space-3:24px;
       --space-4:32px;--space-5:48px;--space-6:64px;--space-7:80px;
       --t-eye:12px;--t-body:16px;--t-card:clamp(18px,2.5vw,24px);
@@ -160,7 +160,7 @@
     nav{
       position:fixed;top:0;left:0;right:0;z-index:1000;
       background:rgba(8,12,16,.95);backdrop-filter:blur(10px);
-      border-bottom:1px solid rgba(201,168,76,.18);
+      border-bottom:1px solid rgba(192,57,43,.18);
       padding:10px 32px;display:flex;align-items:center;justify-content:space-between;
       transition:background var(--dur-fast) var(--ease);
     }
@@ -172,7 +172,7 @@
       content:'';display:block;width:4px;height:28px;
       background:var(--gold);border-radius:2px;flex-shrink:0;
     }
-    .nav-logo img{height:40px;width:auto;filter:drop-shadow(0 0 8px rgba(201,168,76,.3))}
+    .nav-logo img{height:40px;width:auto;filter:drop-shadow(0 0 8px rgba(192,57,43,.3))}
     .nav-brand{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;line-height:1.2;color:var(--white)}
     .nav-brand em{display:block;font-style:normal;font-size:10px;font-weight:400;color:var(--gold);letter-spacing:.1em}
     .nav-links{display:flex;align-items:center;gap:var(--space-3)}
@@ -180,7 +180,7 @@
     .nav-links a:hover{color:var(--gold)}
     .btn-nav{
       display:inline-flex;align-items:center;
-      background:var(--gold);color:var(--dark)!important;
+      background:var(--gold);color:#fff!important;
       font-family:'Bebas Neue',sans-serif;
       font-size:15px;letter-spacing:.06em;
       padding:9px 24px;border:none;
@@ -189,15 +189,15 @@
       transition:background var(--dur-fast) var(--ease);
     }
     .btn-nav:hover{background:var(--gold2)!important}
-    .btn-nav--outline{background:transparent!important;border:1px solid rgba(201,168,76,.5);color:var(--gold)!important}
-    .btn-nav--outline:hover{background:rgba(201,168,76,.1)!important;color:var(--gold)!important}
+    .btn-nav--outline{background:transparent!important;border:1px solid rgba(192,57,43,.5);color:var(--gold)!important}
+    .btn-nav--outline:hover{background:rgba(192,57,43,.1)!important;color:var(--gold)!important}
 
     /* ── HERO ── */
     #hero{min-height:100vh;position:relative;display:flex;align-items:stretch;overflow:hidden}
     .hero-bg{
       position:absolute;inset:0;
       background:url('./imagen_institucional/compa%C3%B1erismo/imagen_de_fondo_principal.jpeg') center top/cover no-repeat;
-      filter:brightness(.38);
+      filter:brightness(.32) grayscale(80%);
       animation:hzoom 24s ease-in-out infinite alternate;
     }
     @keyframes hzoom{from{transform:scale(1.04)}to{transform:scale(1.12)}}
@@ -208,13 +208,13 @@
       min-height:100vh;
       padding:140px 64px 80px 56px;
       display:flex;flex-direction:column;justify-content:center;
-      background:rgba(6,9,17,.88);
+      background:rgba(4,4,4,.92);
       clip-path:polygon(44px 0,100% 0,100% 100%,0 100%);
     }
     .hero-year-deco{
       position:absolute;top:60px;right:40px;
       font-family:'Bebas Neue',sans-serif;font-size:clamp(120px,16vw,220px);
-      color:rgba(201,168,76,.035);line-height:1;
+      color:rgba(192,57,43,.035);line-height:1;
       pointer-events:none;user-select:none;
     }
     .hero-eyebrow{
@@ -235,17 +235,17 @@
     }
     .hero-valores{
       font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;
-      letter-spacing:.35em;text-transform:uppercase;color:rgba(201,168,76,.55);margin-bottom:14px;
+      letter-spacing:.35em;text-transform:uppercase;color:rgba(192,57,43,.55);margin-bottom:14px;
     }
     .hero-lema{
       font-family:'Barlow Condensed',sans-serif;font-style:italic;font-size:15px;
       color:rgba(240,244,248,.45);letter-spacing:.04em;margin-bottom:44px;
-      border-left:2px solid rgba(201,168,76,.4);padding-left:14px;
+      border-left:2px solid rgba(192,57,43,.4);padding-left:14px;
     }
     .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
     .btn-p{
       display:inline-flex;align-items:center;justify-content:center;gap:8px;
-      background:var(--gold);color:var(--dark);
+      background:var(--gold);color:#fff;
       font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.06em;
       padding:14px 40px;border:none;
       clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
@@ -258,12 +258,12 @@
       background:transparent;color:var(--gold);
       font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.06em;
       padding:12px 38px;
-      border:2px solid rgba(201,168,76,.5);
+      border:2px solid rgba(192,57,43,.5);
       clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
       cursor:pointer;text-decoration:none;
       transition:all var(--dur-fast) var(--ease);
     }
-    .btn-s:hover{background:var(--gold);color:var(--dark);border-color:var(--gold);transform:translateY(-2px)}
+    .btn-s:hover{background:var(--gold);color:#fff;border-color:var(--gold);transform:translateY(-2px)}
     .hero-arrow{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;animation:bounce var(--dur-slow) infinite}
     @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}55%{transform:translateX(-50%) translateY(9px)}}
     .hero-arrow svg{width:26px;opacity:.4}
@@ -280,8 +280,8 @@
     /* ── STATS BAR ── */
     .stats-bar{
       background:#060911;
-      border-top:1px solid rgba(201,168,76,.18);
-      border-bottom:1px solid rgba(201,168,76,.18);
+      border-top:1px solid rgba(192,57,43,.18);
+      border-bottom:1px solid rgba(192,57,43,.18);
     }
     .stats-grid{
       max-width:1100px;margin:0 auto;
@@ -290,7 +290,7 @@
     }
     .stats-grid>div{
       padding:32px 20px;
-      border-right:1px solid rgba(201,168,76,.1);
+      border-right:1px solid rgba(192,57,43,.1);
       display:flex;flex-direction:column;align-items:center;justify-content:center;
     }
     .stats-grid>div:last-child{border-right:none}
@@ -306,7 +306,7 @@
     }
     @media(max-width:900px){
       .stats-grid{grid-template-columns:repeat(2,1fr)}
-      .stats-grid>div{border-right:1px solid rgba(201,168,76,.1);border-bottom:1px solid rgba(201,168,76,.1)}
+      .stats-grid>div{border-right:1px solid rgba(192,57,43,.1);border-bottom:1px solid rgba(192,57,43,.1)}
       .stats-grid>div:nth-child(2n){border-right:none}
       .stats-grid>div:nth-child(3),.stats-grid>div:nth-child(4){border-bottom:none}
     }
@@ -321,7 +321,7 @@
       background:url('./imagen_institucional/logos_banners/banner.jpeg') center/cover no-repeat;
       filter:brightness(.22);
     }
-    .ident-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(8,12,16,.85) 0%,rgba(26,74,22,.4) 60%,rgba(8,12,16,.75) 100%)}
+    .ident-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(8,12,16,.85) 0%,rgba(80,10,10,.4) 60%,rgba(8,12,16,.75) 100%)}
     .ident-c{
       position:relative;z-index:1;
       display:flex;align-items:center;gap:52px;
@@ -329,10 +329,10 @@
     }
     .ident-logo{
       width:320px;height:auto;flex-shrink:0;
-      filter:drop-shadow(0 0 36px rgba(201,168,76,.5));
+      filter:drop-shadow(0 0 36px rgba(192,57,43,.5));
       animation:lpulse var(--dur-slow) ease-in-out infinite;
     }
-    @keyframes lpulse{0%,100%{filter:drop-shadow(0 0 22px rgba(201,168,76,.3))}50%{filter:drop-shadow(0 0 52px rgba(201,168,76,.72))}}
+    @keyframes lpulse{0%,100%{filter:drop-shadow(0 0 22px rgba(192,57,43,.3))}50%{filter:drop-shadow(0 0 52px rgba(192,57,43,.72))}}
 
     .ident-text .sec-eye{margin-bottom:6px}
     .ident-ttl{font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,6vw,66px);line-height:.92;letter-spacing:.04em;margin-bottom:10px}
@@ -359,27 +359,27 @@
     .pillars{
       display:flex;flex-direction:column;gap:0;
       margin-top:var(--space-5);
-      border:1px solid rgba(201,168,76,.1);
+      border:1px solid rgba(192,57,43,.1);
     }
     .pillar{
       display:flex;align-items:flex-start;gap:40px;
       padding:40px 48px;
-      border-bottom:1px solid rgba(201,168,76,.08);
+      border-bottom:1px solid rgba(192,57,43,.08);
       transition:background var(--dur-fast) var(--ease);
       overflow:visible;
       background:transparent;border-top:none;
     }
     .pillar:last-child{border-bottom:none}
-    .pillar:hover{background:rgba(201,168,76,.03)}
+    .pillar:hover{background:rgba(192,57,43,.03)}
     .pillar-n{
       font-family:'Bebas Neue',sans-serif;
       font-size:clamp(72px,9vw,110px);
-      color:rgba(201,168,76,.18);
+      color:rgba(192,57,43,.18);
       line-height:1;flex-shrink:0;min-width:120px;text-align:center;
       transition:color var(--dur-fast) var(--ease);
       position:static;
     }
-    .pillar:hover .pillar-n{color:rgba(201,168,76,.5)}
+    .pillar:hover .pillar-n{color:rgba(192,57,43,.5)}
     .pillar-body{padding-top:12px;flex:1}
     .pillar-ico{width:36px;height:36px;margin-bottom:14px;display:block}
     .pillar-ttl{
@@ -412,16 +412,16 @@
     .vid-desc{font-family:'Barlow Condensed',sans-serif;font-size:17px;color:rgba(240,244,248,.75);line-height:1.6;margin-bottom:30px}
     .btn-sound{
       display:inline-flex;align-items:center;gap:10px;
-      background:rgba(201,168,76,.12);border:2px solid var(--gold);color:var(--gold);
+      background:rgba(192,57,43,.12);border:2px solid var(--gold);color:var(--gold);
       padding:14px 30px;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.1em;
       cursor:pointer;transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease);
       clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);
     }
-    .btn-sound:hover,.btn-sound.active{background:var(--gold);color:#080c10}
+    .btn-sound:hover,.btn-sound.active{background:var(--gold);color:#fff}
     .btn-sound svg{width:20px;height:20px;flex-shrink:0}
     .vid-muted-badge{
       position:absolute;bottom:18px;right:22px;
-      background:rgba(8,12,16,.7);border:1px solid rgba(201,168,76,.3);
+      background:rgba(8,12,16,.7);border:1px solid rgba(192,57,43,.3);
       padding:6px 14px;display:flex;align-items:center;gap:7px;
       font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;
       letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
@@ -434,10 +434,10 @@
       margin-top:0;
     }
     .cursos-col{
-      border:1px solid rgba(201,168,76,.12);overflow:hidden;
+      border:1px solid rgba(192,57,43,.12);overflow:hidden;
     }
     .cursos-col-hd{
-      background:linear-gradient(135deg,var(--dark3) 0%,rgba(201,168,76,.08) 100%);
+      background:linear-gradient(135deg,var(--dark3) 0%,rgba(192,57,43,.08) 100%);
       border-bottom:2px solid var(--gold);
       padding:18px 20px;
       font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.08em;
@@ -454,7 +454,7 @@
       font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:500;
       color:rgba(240,244,248,.8);
       display:flex;align-items:center;gap:12px;
-      border-bottom:1px solid rgba(201,168,76,.05);
+      border-bottom:1px solid rgba(192,57,43,.05);
       transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),padding-left var(--dur-fast) var(--ease);
       cursor:default;
     }
@@ -464,7 +464,7 @@
       background:var(--gold);border-radius:50%;flex-shrink:0;opacity:.6;
       transition:opacity var(--dur-fast) var(--ease);
     }
-    .cc:hover{background:rgba(201,168,76,.05);color:var(--white);padding-left:26px}
+    .cc:hover{background:rgba(192,57,43,.05);color:var(--white);padding-left:26px}
     .cc:hover::before{opacity:1}
     @media(max-width:900px){
       .cursos-cols{grid-template-columns:1fr}
@@ -474,7 +474,7 @@
     #horarios{background:var(--dark2)}
     .hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);margin-top:var(--space-5)}
     .hcard{
-      background:var(--dark);border:1px solid rgba(201,168,76,.14);padding:36px var(--space-3);text-align:center;
+      background:var(--dark);border:1px solid rgba(192,57,43,.14);padding:36px var(--space-3);text-align:center;
       position:relative;overflow:hidden;transition:transform var(--dur-fast) var(--ease);
       min-height:180px;display:flex;flex-direction:column;
     }
@@ -489,7 +489,7 @@
     #portal-padres{background:var(--dark)}
     .pp-grid{display:grid;grid-template-columns:1fr 420px;gap:56px;align-items:start;margin-top:48px}
     .pp-feats{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);margin-top:28px}
-    .pp-feat{display:flex;align-items:flex-start;gap:14px;background:var(--dark2);border:1px solid rgba(201,168,76,.1);border-left:3px solid var(--green2);padding:var(--space-2);transition:border-left-color var(--dur-fast) var(--ease)}
+    .pp-feat{display:flex;align-items:flex-start;gap:14px;background:var(--dark2);border:1px solid rgba(192,57,43,.1);border-left:3px solid var(--green2);padding:var(--space-2);transition:border-left-color var(--dur-fast) var(--ease)}
     .pp-feat:hover{border-left-color:var(--gold)}
     .pp-feat-ico{width:36px;height:36px;flex-shrink:0;margin-top:2px}
     .pp-feat strong{display:block;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:var(--white);margin-bottom:4px}
@@ -504,21 +504,21 @@
     .pec-day{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--gold);letter-spacing:.04em;line-height:1;margin-bottom:12px}
     .pec-desc{font-size:13px;color:rgba(240,244,248,.8);line-height:1.7}
     .pp-comm-card{
-      background:var(--dark2);border:1px solid rgba(201,168,76,.18);
+      background:var(--dark2);border:1px solid rgba(192,57,43,.18);
       border-top:3px solid var(--gold);padding:22px 20px;
       display:flex;align-items:flex-start;gap:14px;
     }
     .pp-comm-card svg{flex-shrink:0;margin-top:2px}
     .pp-comm-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
     .pp-comm-txt{font-size:13px;color:var(--muted);line-height:1.65}
-    .pp-img-wrap{position:relative;overflow:hidden;border:1px solid rgba(201,168,76,.15)}
+    .pp-img-wrap{position:relative;overflow:hidden;border:1px solid rgba(192,57,43,.15)}
     .pp-img-wrap img{width:100%;display:block;object-fit:cover;max-height:200px}
 
     /* ── ÉXITOS ── */
     #exitos{background:var(--dark)}
     .exitos-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;flex-wrap:wrap;gap:24px}
     .exito-stat{
-      background:var(--green);border:2px solid var(--gold);padding:22px 38px;text-align:center;
+      background:#111;border:2px solid var(--gold);border-left:4px solid var(--gold);padding:22px 38px;text-align:center;
       clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);flex-shrink:0;
     }
     .esn{font-family:'Bebas Neue',sans-serif;font-size:70px;color:var(--gold);line-height:1;display:block}
@@ -529,12 +529,12 @@
     .ecard:hover img{transform:scale(1.07)}
     .eov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,12,16,.96) 0%,rgba(8,12,16,.25) 60%,transparent 100%)}
     .einf{position:absolute;bottom:0;left:0;right:0;padding:22px 18px}
-    .ebadge{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#080c10;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;margin-bottom:8px}
+    .ebadge{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;margin-bottom:8px}
     .equote{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-style:italic;color:var(--white);line-height:1.45}
     .escuelas{margin-top:40px;text-align:center}
     .esc-ttl{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
     .esc-list{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-    .esc-b{background:var(--dark2);border:1px solid rgba(201,168,76,.3);padding:8px 18px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.05em}
+    .esc-b{background:var(--dark2);border:1px solid rgba(192,57,43,.3);padding:8px 18px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.05em}
 
     /* ── GALERÍA REEL ── */
     #galeria{background:var(--dark2);padding-bottom:var(--space-6)}
@@ -579,12 +579,12 @@
     .cta-left{
       padding:72px 64px 72px 48px;
       display:flex;flex-direction:column;justify-content:center;
-      border-right:1px solid rgba(201,168,76,.2);
+      border-right:1px solid rgba(192,57,43,.2);
     }
     .cta-right{
       padding:72px 48px 72px 64px;
       display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;
-      background:rgba(201,168,76,.04);
+      background:rgba(192,57,43,.04);
     }
     .cta-badge{
       display:inline-flex;align-items:center;gap:8px;
@@ -603,7 +603,7 @@
     .cta-sub{
       font-family:'Barlow Condensed',sans-serif;font-size:17px;
       color:rgba(240,244,248,.55);font-style:italic;
-      border-left:2px solid rgba(201,168,76,.4);padding-left:14px;
+      border-left:2px solid rgba(192,57,43,.4);padding-left:14px;
     }
     .btn-wa{
       display:inline-flex;align-items:center;justify-content:center;gap:10px;
@@ -621,31 +621,31 @@
     .cta-addr{font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--muted);letter-spacing:.05em}
     @media(max-width:900px){
       .cta-split{grid-template-columns:1fr}
-      .cta-left{padding:60px 28px 36px;border-right:none;border-bottom:1px solid rgba(201,168,76,.15)}
+      .cta-left{padding:60px 28px 36px;border-right:none;border-bottom:1px solid rgba(192,57,43,.15)}
       .cta-right{padding:36px 28px 60px;align-items:flex-start}
     }
 
     /* ── CONTACTO ── */
-    #contacto{background:var(--dark2);border-top:1px solid rgba(201,168,76,.18)}
+    #contacto{background:var(--dark2);border-top:1px solid rgba(192,57,43,.18)}
     .cgrid2{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-top:48px}
     .ci{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px}
-    .cico{width:42px;height:42px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .cico{width:42px;height:42px;background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0}
     .clbl{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
     .cval{font-size:var(--t-body);color:var(--white)}
     .cval a{color:var(--white);transition:color var(--dur-fast) var(--ease)}
     .cval a:hover{color:var(--gold)}
-    .cmap{background:var(--dark3);border:1px solid rgba(201,168,76,.15);height:320px;overflow:hidden}
+    .cmap{background:var(--dark3);border:1px solid rgba(192,57,43,.15);height:320px;overflow:hidden}
     .cmap iframe{width:100%;height:100%;border:none;filter:grayscale(55%) invert(88%) hue-rotate(178deg)}
 
     /* ── FOOTER ── */
-    footer{background:var(--dark);border-top:1px solid rgba(201,168,76,.35);padding:44px 24px 24px;text-align:center}
+    footer{background:var(--dark);border-top:1px solid rgba(192,57,43,.35);padding:44px 24px 24px;text-align:center}
     .f-logo{width:78px;margin:0 auto 12px}
     .f-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.1em;color:var(--gold);margin-bottom:4px}
     .f-lema{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-style:italic;color:var(--muted);margin-bottom:22px}
     .f-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
     .f-links a{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);transition:color var(--dur-fast) var(--ease)}
     .f-links a:hover{color:var(--gold)}
-    .f-copy{font-size:11px;color:rgba(106,125,144,.45);border-top:1px solid rgba(201,168,76,.08);padding-top:18px}
+    .f-copy{font-size:11px;color:rgba(106,125,144,.45);border-top:1px solid rgba(192,57,43,.08);padding-top:18px}
 
     /* ── WA FAB ── */
     .wa-fab{
@@ -663,8 +663,8 @@
     .nav-mobile-btns{display:none}
     @media(max-width:900px){
       .nav-mobile-btns{display:flex;align-items:center;gap:8px}
-      .nav-mob-btn{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;color:var(--muted);border:1px solid rgba(201,168,76,.25);white-space:nowrap}
-      .nav-mob-intranet{background:var(--gold);color:#080c10!important;border-color:var(--gold)}
+      .nav-mob-btn{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;color:var(--muted);border:1px solid rgba(192,57,43,.25);white-space:nowrap}
+      .nav-mob-intranet{background:var(--gold);color:#fff!important;border-color:var(--gold)}
     }
 
     /* ── RESPONSIVE ── */
@@ -740,11 +740,11 @@
     .cer-snd-btn{
       position:absolute;top:12px;right:12px;z-index:2;
       display:inline-flex;align-items:center;gap:8px;
-      background:rgba(8,12,16,.7);border:1px solid rgba(201,168,76,.5);color:var(--gold);
+      background:rgba(8,12,16,.7);border:1px solid rgba(192,57,43,.5);color:var(--gold);
       padding:8px 16px;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:.1em;
       cursor:pointer;transition:background var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease);
     }
-    .cer-snd-btn:hover,.cer-snd-btn.active{background:var(--gold);color:#080c10;border-color:var(--gold)}
+    .cer-snd-btn:hover,.cer-snd-btn.active{background:var(--gold);color:#fff;border-color:var(--gold)}
     .cer-stats{display:flex;flex-direction:column;gap:12px}
     .cer-stat{
       background:var(--green);border:2px solid var(--gold);border-top:3px solid var(--gold);
@@ -752,7 +752,7 @@
       display:flex;flex-direction:column;align-items:center;justify-content:center;
     }
     .cer-feat{
-      background:var(--dark2);border:1px solid rgba(201,168,76,.18);border-left:3px solid var(--gold);
+      background:var(--dark2);border:1px solid rgba(192,57,43,.18);border-left:3px solid var(--gold);
       padding:18px 20px;flex:1;display:flex;flex-direction:column;gap:8px;
     }
     .cer-feat svg{flex-shrink:0}
@@ -793,7 +793,7 @@
     #lb-close{
       position:absolute;top:16px;right:20px;
       width:44px;height:44px;display:flex;align-items:center;justify-content:center;
-      background:rgba(201,168,76,.15);border:1px solid var(--gold);
+      background:rgba(192,57,43,.15);border:1px solid var(--gold);
       color:var(--gold);font-size:24px;line-height:1;cursor:pointer;
       font-family:'Bebas Neue',sans-serif;letter-spacing:0;
     }
@@ -826,9 +826,9 @@
     .ld-logo{width:130px;height:auto;animation:lpulse var(--dur-slow) ease-in-out infinite}
     .ld-name{
       font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;
-      letter-spacing:.28em;text-transform:uppercase;color:rgba(201,168,76,.55);
+      letter-spacing:.28em;text-transform:uppercase;color:rgba(192,57,43,.55);
     }
-    .ld-bar{width:160px;height:2px;background:rgba(201,168,76,.15);overflow:hidden}
+    .ld-bar{width:160px;height:2px;background:rgba(192,57,43,.15);overflow:hidden}
     .ld-fill{height:100%;background:var(--gold);animation:ldfill 1.4s ease-in-out infinite}
     @keyframes ldfill{0%{width:0%;margin-left:0}60%{width:100%;margin-left:0}100%{width:0%;margin-left:100%}}
 
@@ -837,14 +837,14 @@
     }
 
     /* ── PORTAL CTA ── */
-    .pp-portal-cta{text-align:center;margin-top:52px;padding-top:40px;border-top:1px solid rgba(201,168,76,.12)}
+    .pp-portal-cta{text-align:center;margin-top:52px;padding-top:40px;border-top:1px solid rgba(192,57,43,.12)}
     .pp-portal-sub{font-family:'Barlow Condensed',sans-serif;font-size:15px;color:var(--muted);margin-bottom:18px;letter-spacing:.04em}
     .btn-portal{
       display:inline-flex;align-items:center;justify-content:center;gap:8px;
       background:transparent;color:var(--gold);
       font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.06em;
       padding:12px 38px;
-      border:2px solid rgba(201,168,76,.5);
+      border:2px solid rgba(192,57,43,.5);
       clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
       cursor:pointer;text-decoration:none;
       transition:all var(--dur-fast) var(--ease);
@@ -856,10 +856,10 @@
     #noticias{background:var(--dark2)}
     .not-filtros{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:36px}
     .not-filtros label{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-    .not-sel{background:var(--dark3);border:1px solid rgba(201,168,76,.25);color:var(--white);padding:8px 14px;font-family:'Barlow',sans-serif;font-size:14px;cursor:pointer;outline:none}
+    .not-sel{background:var(--dark3);border:1px solid rgba(192,57,43,.25);color:var(--white);padding:8px 14px;font-family:'Barlow',sans-serif;font-size:14px;cursor:pointer;outline:none}
     .not-sel:focus{border-color:var(--gold)}
     .not-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
-    .not-card{background:var(--dark3);border:1px solid rgba(201,168,76,.1);border-top:3px solid var(--gold);overflow:hidden;transition:transform var(--dur-fast) var(--ease),border-top-color var(--dur-fast) var(--ease);cursor:pointer}
+    .not-card{background:var(--dark3);border:1px solid rgba(192,57,43,.1);border-top:3px solid var(--gold);overflow:hidden;transition:transform var(--dur-fast) var(--ease),border-top-color var(--dur-fast) var(--ease);cursor:pointer}
     .not-card:hover{transform:translateY(-6px);border-top-color:var(--gold2)}
     .not-card-img{width:100%;height:200px;object-fit:cover;display:block}
     .not-card-body{padding:22px 20px 20px}
@@ -872,8 +872,8 @@
     #not-modal{position:fixed;inset:0;z-index:2000;background:rgba(8,12,16,.97);display:none;overflow-y:auto;padding:80px 24px 60px}
     #not-modal.open{display:block}
     .not-modal-inner{max-width:860px;margin:0 auto;position:relative}
-    .not-modal-close{position:fixed;top:18px;right:22px;background:rgba(201,168,76,.15);border:none;color:var(--white);font-size:22px;width:42px;height:42px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2001;transition:background var(--dur-fast) var(--ease)}
-    .not-modal-close:hover{background:rgba(201,168,76,.3)}
+    .not-modal-close{position:fixed;top:18px;right:22px;background:rgba(192,57,43,.15);border:none;color:var(--white);font-size:22px;width:42px;height:42px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2001;transition:background var(--dur-fast) var(--ease)}
+    .not-modal-close:hover{background:rgba(192,57,43,.3)}
     .not-modal-meta{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
     .not-modal-ttl{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,6vw,58px);line-height:.95;letter-spacing:.04em;margin-bottom:20px}
     .not-modal-txt{font-size:15px;color:rgba(240,244,248,.82);line-height:1.85;white-space:pre-line;margin-bottom:32px}
@@ -917,7 +917,7 @@
     <a href="#contacto">Contacto</a>
     <a href="https://portal.charlytacticotedax.com/" target="_blank" rel="noopener" class="btn-nav btn-nav--outline">Intranet</a>
     <a href="/gracias.html" class="btn-nav">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="#080c10"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
       Inscribirme
     </a>
   </div>
@@ -929,7 +929,7 @@
   <div class="hero-panel">
     <div class="hero-year-deco">2026</div>
     <div class="hero-eyebrow">Academia Pre Policial · Tarapoto · San Martín · Perú</div>
-    <h1 class="hero-title">Charly Táctico<span>TEDAX</span></h1>
+    <h1 class="hero-title">Academia Pre Policial Tarapoto<span>Charly Táctico TEDAX</span></h1>
     <div class="hero-sub">Tu camino a la PNP y Suboficiales</div>
     <div class="hero-valores">Disciplina &nbsp;·&nbsp; Lealtad &nbsp;·&nbsp; Dios</div>
     <p class="hero-lema">El Primer Error Es El Último</p>
@@ -1262,7 +1262,7 @@
         <div class="eov"></div>
         <div class="einf">
           <span class="ebadge">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#080c10" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
             Ingresante PNP
           </span>
           <p class="equote">Diploma en mano, un sueño cumplido. El esfuerzo de meses convertido en realidad.</p>
@@ -1272,8 +1272,8 @@
         <img src="./nueva_imagenes_videos_ceremonia/director_con_alumna_y_su_diploma.jpeg" alt="Alumna ingresante PNP" class="lb" onclick="openLb(this)">
         <div class="eov"></div>
         <div class="einf">
-          <span class="ebadge" style="background:var(--gold2);color:#080c10">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#080c10" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+          <span class="ebadge" style="background:var(--gold2);color:#fff">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
             Cadete PNP — Alumna
           </span>
           <p class="equote">Nuestras alumnas también alcanzan la PNP. Disciplina sin distinción de género.</p>
@@ -1284,7 +1284,7 @@
         <div class="eov"></div>
         <div class="einf">
           <span class="ebadge">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#080c10" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
             Orgullo familiar
           </span>
           <p class="equote">El día más esperado. Toda la familia celebra junto al nuevo cadete de la PNP.</p>
@@ -1394,25 +1394,25 @@
         <div class="reel-land"><img src="./imagen_institucional/compa%C3%B1erismo/WhatsApp%20Image%202026-05-15%20at%2000.00.44%20%281%29.jpeg" loading="lazy" alt="Alumnos en formación policial Tarapoto San Martín"></div>
         <div class="reel-land"><img src="./imagen_institucional/actividades/WhatsApp%20Image%202026-05-15%20at%2000.00.46%20%283%29.jpeg" loading="lazy" alt="Actividad táctica academia pre policial Charly Táctico Tarapoto"></div>
         <div class="reel-land"><img src="./imagen_institucional/actividades/WhatsApp%20Image%202026-05-15%20at%2000.00.47%20%282%29.jpeg" loading="lazy" alt="Entrenamiento Charly Táctico TEDAX academia policial Tarapoto"></div>
-        <!-- copia 2 para bucle infinito -->
-        <div class="reel-land"><img src="./nueva_imagenes_videos_ceremonia/foto_panoramica_de_alumnos_con_diploma_y_director3.jpeg" loading="lazy" alt=""></div>
-        <div class="reel-land"><img src="./nueva_imagenes_videos_ceremonia/foto_panoramica_de_alumnas_con_diploma_y_director.jpeg" loading="lazy" alt=""></div>
-        <div class="reel-land"><img src="./nueva_imagenes_videos_ceremonia/alumnos_actividades_extras_de_tiro.jpeg" loading="lazy" alt=""></div>
-        <div class="reel-land"><img src="./nueva_imagenes_videos_ceremonia/foto_panoramica_de_alumnos_con_diploma_y_director4.jpeg" loading="lazy" alt=""></div>
-        <div class="reel-land"><img src="./nueva_imagenes_videos_ceremonia/foto_panoramica_de_alumnos_con_diploma_y_director5.jpeg" loading="lazy" alt=""></div>
-        <div class="reel-land"><img src="./imagen_institucional/compa%C3%B1erismo/alumnos2.jpg" loading="lazy" alt=""></div>
-        <div class="reel-land"><img src="./imagen_institucional/compa%C3%B1erismo/alumnos.jpg" loading="lazy" alt=""></div>
-        <div class="reel-land"><img src="./imagen_institucional/compa%C3%B1erismo/imagen_de_fondo_principal.jpeg" loading="lazy" alt=""></div>
-        <div class="reel-land"><img src="./imagen_institucional/actividades/actividad-piscina.jpg" loading="lazy" alt=""></div>
-        <div class="reel-land"><img src="./imagen_institucional/compa%C3%B1erismo/WhatsApp%20Image%202026-05-14%20at%2022.55.15%20%282%29.jpeg" loading="lazy" alt=""></div>
-        <div class="reel-land"><img src="./imagen_institucional/actividades/WhatsApp%20Image%202026-05-14%20at%2022.55.15%20%281%29.jpeg" loading="lazy" alt=""></div>
-        <div class="reel-land"><img src="./imagen_institucional/compa%C3%B1erismo/WhatsApp%20Image%202026-05-14%20at%2022.55.16.jpeg" loading="lazy" alt=""></div>
-        <div class="reel-land"><img src="./imagen_institucional/actividades/WhatsApp%20Image%202026-05-14%20at%2022.55.16%20%282%29.jpeg" loading="lazy" alt=""></div>
-        <div class="reel-land"><img src="./imagen_institucional/compa%C3%B1erismo/WhatsApp%20Image%202026-05-15%20at%2000.00.42.jpeg" loading="lazy" alt=""></div>
-        <div class="reel-land"><img src="./imagen_institucional/actividades/WhatsApp%20Image%202026-05-15%20at%2000.00.46%20%281%29.jpeg" loading="lazy" alt=""></div>
-        <div class="reel-land"><img src="./imagen_institucional/compa%C3%B1erismo/WhatsApp%20Image%202026-05-15%20at%2000.00.44%20%281%29.jpeg" loading="lazy" alt=""></div>
-        <div class="reel-land"><img src="./imagen_institucional/actividades/WhatsApp%20Image%202026-05-15%20at%2000.00.46%20%283%29.jpeg" loading="lazy" alt=""></div>
-        <div class="reel-land"><img src="./imagen_institucional/actividades/WhatsApp%20Image%202026-05-15%20at%2000.00.47%20%282%29.jpeg" loading="lazy" alt=""></div>
+        <!-- copia 2 para bucle infinito — aria-hidden: duplicados decorativos -->
+        <div class="reel-land" aria-hidden="true"><img src="./nueva_imagenes_videos_ceremonia/foto_panoramica_de_alumnos_con_diploma_y_director3.jpeg" loading="lazy" alt=""></div>
+        <div class="reel-land" aria-hidden="true"><img src="./nueva_imagenes_videos_ceremonia/foto_panoramica_de_alumnas_con_diploma_y_director.jpeg" loading="lazy" alt=""></div>
+        <div class="reel-land" aria-hidden="true"><img src="./nueva_imagenes_videos_ceremonia/alumnos_actividades_extras_de_tiro.jpeg" loading="lazy" alt=""></div>
+        <div class="reel-land" aria-hidden="true"><img src="./nueva_imagenes_videos_ceremonia/foto_panoramica_de_alumnos_con_diploma_y_director4.jpeg" loading="lazy" alt=""></div>
+        <div class="reel-land" aria-hidden="true"><img src="./nueva_imagenes_videos_ceremonia/foto_panoramica_de_alumnos_con_diploma_y_director5.jpeg" loading="lazy" alt=""></div>
+        <div class="reel-land" aria-hidden="true"><img src="./imagen_institucional/compa%C3%B1erismo/alumnos2.jpg" loading="lazy" alt=""></div>
+        <div class="reel-land" aria-hidden="true"><img src="./imagen_institucional/compa%C3%B1erismo/alumnos.jpg" loading="lazy" alt=""></div>
+        <div class="reel-land" aria-hidden="true"><img src="./imagen_institucional/compa%C3%B1erismo/imagen_de_fondo_principal.jpeg" loading="lazy" alt=""></div>
+        <div class="reel-land" aria-hidden="true"><img src="./imagen_institucional/actividades/actividad-piscina.jpg" loading="lazy" alt=""></div>
+        <div class="reel-land" aria-hidden="true"><img src="./imagen_institucional/compa%C3%B1erismo/WhatsApp%20Image%202026-05-14%20at%2022.55.15%20%282%29.jpeg" loading="lazy" alt=""></div>
+        <div class="reel-land" aria-hidden="true"><img src="./imagen_institucional/actividades/WhatsApp%20Image%202026-05-14%20at%2022.55.15%20%281%29.jpeg" loading="lazy" alt=""></div>
+        <div class="reel-land" aria-hidden="true"><img src="./imagen_institucional/compa%C3%B1erismo/WhatsApp%20Image%202026-05-14%20at%2022.55.16.jpeg" loading="lazy" alt=""></div>
+        <div class="reel-land" aria-hidden="true"><img src="./imagen_institucional/actividades/WhatsApp%20Image%202026-05-14%20at%2022.55.16%20%282%29.jpeg" loading="lazy" alt=""></div>
+        <div class="reel-land" aria-hidden="true"><img src="./imagen_institucional/compa%C3%B1erismo/WhatsApp%20Image%202026-05-15%20at%2000.00.42.jpeg" loading="lazy" alt=""></div>
+        <div class="reel-land" aria-hidden="true"><img src="./imagen_institucional/actividades/WhatsApp%20Image%202026-05-15%20at%2000.00.46%20%281%29.jpeg" loading="lazy" alt=""></div>
+        <div class="reel-land" aria-hidden="true"><img src="./imagen_institucional/compa%C3%B1erismo/WhatsApp%20Image%202026-05-15%20at%2000.00.44%20%281%29.jpeg" loading="lazy" alt=""></div>
+        <div class="reel-land" aria-hidden="true"><img src="./imagen_institucional/actividades/WhatsApp%20Image%202026-05-15%20at%2000.00.46%20%283%29.jpeg" loading="lazy" alt=""></div>
+        <div class="reel-land" aria-hidden="true"><img src="./imagen_institucional/actividades/WhatsApp%20Image%202026-05-15%20at%2000.00.47%20%282%29.jpeg" loading="lazy" alt=""></div>
       </div>
     </div>
 
@@ -1602,9 +1602,9 @@
       </div>
       <div class="cmap fade-up">
         <iframe
-          src="https://maps.google.com/maps?q=Jr+Tupac+Amaru+187+Tarapoto+Peru&output=embed"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.287106832073!2d-76.37385712536388!3d-6.485278963406318!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91ba0bfbb4033103%3A0xf68760703dcff12c!2sAcademia%20Pre%20-%20Cadetes%20Charly%20Tactico!5e0!3m2!1ses!2spe!4v1796182482349!5m2!1ses!2spe"
           allowfullscreen="" loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
+          referrerpolicy="strict-origin-when-cross-origin"
           title="Ubicación Academia Charly Táctico Tarapoto">
         </iframe>
       </div>
