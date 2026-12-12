@@ -232,12 +232,30 @@
 
     /* ── HERO ── */
     #hero{min-height:100vh;position:relative;display:flex;align-items:stretch;overflow:hidden}
-    .hero-bg{
+
+    /* Slider de fondo */
+    .hero-slides{position:absolute;inset:0;z-index:0}
+    .hero-slide{
       position:absolute;inset:0;
-      background:url('./imagen_institucional/compa%C3%B1erismo/imagen_de_fondo_principal.jpeg') center top/cover no-repeat;
-      filter:brightness(.32) grayscale(80%);
-      animation:hzoom 24s ease-in-out infinite alternate;
+      background-size:cover;background-position:center;
+      filter:brightness(.32) grayscale(60%);
+      opacity:0;
+      animation:slideShow 30s infinite;
     }
+    .hero-slide:nth-child(1){background-image:url('./imagen_institucional/compa%C3%B1erismo/imagen_de_fondo_principal.jpeg');animation-delay:0s}
+    .hero-slide:nth-child(2){background-image:url('./nuevo_contenido/aula-docente.jpeg');animation-delay:5s}
+    .hero-slide:nth-child(3){background-image:url('./nuevo_contenido/atletismo-medallas-grupo.jpeg');background-position:center top;animation-delay:10s}
+    .hero-slide:nth-child(4){background-image:url('./nuevo_contenido/entrenamiento-nocturno.jpeg');animation-delay:15s}
+    .hero-slide:nth-child(5){background-image:url('./nuevo_contenido/bandera-companerismo.jpeg');animation-delay:20s}
+    .hero-slide:nth-child(6){background-image:url('./imagen_institucional/actividades/actividad-piscina.jpg');animation-delay:25s}
+    @keyframes slideShow{
+      0%{opacity:0}
+      5%{opacity:1}
+      28%{opacity:1}
+      33%{opacity:0}
+      100%{opacity:0}
+    }
+    .hero-bg{display:none} /* legacy, ya no se usa */
     @keyframes hzoom{from{transform:scale(1.04)}to{transform:scale(1.12)}}
     .hero-panel{
       position:relative;z-index:2;
@@ -1111,7 +1129,14 @@
 
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-bg"></div>
+  <div class="hero-slides">
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+  </div>
   <div class="hero-panel">
     <div class="hero-year-deco">2026</div>
     <div class="hero-eyebrow">Academia Pre Policial · Tarapoto · San Martín · Perú</div>
@@ -1198,6 +1223,59 @@
     <a href="/gracias.html" class="btn-p">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
       Quiero Inscribirme
+    </a>
+  </div>
+</section>
+
+<!-- GALERÍA VISUAL + VIDEOS NUEVOS -->
+<section id="visual-nuevo" style="padding:0;background:var(--dark)">
+
+  <!-- Foto wall: 5 imágenes nuevas, sin texto -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:3px">
+    <div style="grid-column:1/3;grid-row:1/2;overflow:hidden;aspect-ratio:16/9">
+      <img src="./nuevo_contenido/aula-docente.jpeg" alt="Alumnos en aula academia pre policial Tarapoto" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;filter:grayscale(10%)" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+    </div>
+    <div style="grid-column:3/4;grid-row:1/2;overflow:hidden;aspect-ratio:9/16">
+      <img src="./nuevo_contenido/bandera-companerismo.jpeg" alt="Compañerismo academia Charly Táctico TEDAX" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+    </div>
+    <div style="grid-column:1/2;overflow:hidden;aspect-ratio:1">
+      <img src="./nuevo_contenido/atletismo-medallas-duo.jpeg" alt="Alumnos con medallas atletismo PNP Tarapoto" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+    </div>
+    <div style="grid-column:2/3;overflow:hidden;aspect-ratio:1">
+      <img src="./nuevo_contenido/entrenamiento-nocturno.jpeg" alt="Entrenamiento nocturno academia policial Tarapoto" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+    </div>
+    <div style="grid-column:3/4;overflow:hidden;aspect-ratio:1">
+      <img src="./nuevo_contenido/atletismo-medallas-grupo.jpeg" alt="Grupo de alumnos con medallas atletismo" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+    </div>
+  </div>
+
+  <!-- Video strip: scroll horizontal en mobile, grid en desktop -->
+  <div style="padding:3px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:3px">
+    <video autoplay muted loop playsinline preload="none" style="width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000" onclick="this.muted=!this.muted">
+      <source src="./nuevo_contenido/vid1.mp4" type="video/mp4">
+    </video>
+    <video autoplay muted loop playsinline preload="none" style="width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000" onclick="this.muted=!this.muted">
+      <source src="./nuevo_contenido/vid2.mp4" type="video/mp4">
+    </video>
+    <video autoplay muted loop playsinline preload="none" style="width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000" onclick="this.muted=!this.muted">
+      <source src="./nuevo_contenido/vid3.mp4" type="video/mp4">
+    </video>
+    <video autoplay muted loop playsinline preload="none" style="width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000" onclick="this.muted=!this.muted">
+      <source src="./nuevo_contenido/vid4.mp4" type="video/mp4">
+    </video>
+    <video autoplay muted loop playsinline preload="none" style="width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000" onclick="this.muted=!this.muted">
+      <source src="./nuevo_contenido/vid5.mp4" type="video/mp4">
+    </video>
+    <video autoplay muted loop playsinline preload="none" style="width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000" onclick="this.muted=!this.muted">
+      <source src="./nuevo_contenido/vid6.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- CTA flotante entre el contenido -->
+  <div style="text-align:center;padding:28px 24px;background:var(--dark)">
+    <a href="/gracias.html" style="display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.06em;padding:16px 48px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);text-decoration:none">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.994 2C6.479 2 2 6.479 2 11.994c0 1.943.555 3.754 1.512 5.284L2 22l4.861-1.479A9.934 9.934 0 0011.994 22C17.509 22 22 17.521 22 12.006 22 6.491 17.509 2 11.994 2zm0 18.202a8.17 8.17 0 01-4.17-1.143l-.299-.178-3.1.942.885-3.207-.196-.311a8.148 8.148 0 01-1.247-4.311c0-4.52 3.68-8.202 8.127-8.202 4.448 0 8.127 3.682 8.127 8.202 0 4.519-3.679 8.208-8.127 8.208z"/></svg>
+      Inscribirme ahora
     </a>
   </div>
 </section>
