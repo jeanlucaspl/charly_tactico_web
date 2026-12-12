@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.charlytacticotedax.com/sitemap.xml
+Sitemap: https://charlytacticotedax.com/sitemap.xml
