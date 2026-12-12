@@ -879,6 +879,152 @@
       .hero-title{font-size:clamp(44px,12vw,70px)}
     }
 
+    /* ── HERO MOBILE CENTRADO ── */
+    @media(max-width:640px){
+      .hero-panel{text-align:center}
+      .hero-eyebrow{justify-content:center}
+      .hero-eyebrow::before{display:none}
+      .hero-lema{text-align:left}
+      .hero-btns{align-items:center}
+      .btn-p,.btn-s{width:100%;max-width:100%;justify-content:center}
+    }
+
+    /* ── IDENTIDAD FOTO GRID ── */
+    #identidad{padding:0;overflow:hidden;position:relative}
+    .ident-photo-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      grid-template-rows:repeat(2,220px);
+    }
+    .ident-photo-cell{
+      position:relative;overflow:hidden;
+      background:var(--dark2);
+    }
+    .ident-photo-cell img{
+      width:100%;height:100%;object-fit:cover;
+      transition:transform .6s var(--ease);
+      display:block;
+    }
+    .ident-photo-cell:hover img{transform:scale(1.07)}
+    .ident-cell-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(8,12,16,.82) 0%,rgba(8,12,16,.15) 55%,transparent 100%);
+    }
+    .ident-cell-stat{
+      position:absolute;bottom:0;left:0;right:0;
+      padding:14px 16px;
+    }
+    .ident-cell-num{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(32px,5vw,52px);
+      color:var(--gold);line-height:1;display:block;
+    }
+    .ident-cell-lbl{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:11px;font-weight:600;letter-spacing:.15em;
+      text-transform:uppercase;color:rgba(240,244,248,.8);
+    }
+    .ident-cta-strip{
+      background:var(--dark2);
+      border-top:2px solid var(--gold);
+      padding:20px 24px;
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      flex-wrap:wrap;
+    }
+    .ident-cta-txt{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(15px,2vw,18px);font-weight:600;
+      letter-spacing:.08em;color:var(--white);
+    }
+    .ident-cta-txt em{color:var(--gold);font-style:normal}
+    @media(max-width:640px){
+      .ident-photo-grid{grid-template-rows:repeat(2,160px)}
+      .ident-cta-strip{justify-content:center;text-align:center}
+      .ident-cta-strip .btn-p{width:100%;max-width:100%}
+    }
+    @media(max-width:380px){
+      .ident-photo-grid{grid-template-rows:repeat(2,130px)}
+    }
+
+    /* ── SPOT VIDEO SECTION ── */
+    #spot-sec{padding:0;overflow:hidden;background:#000;position:relative}
+    .spot-wrap{position:relative;overflow:hidden;max-height:70vh;min-height:300px}
+    .spot-wrap video{width:100%;display:block;object-fit:cover;max-height:70vh;min-height:300px}
+    .spot-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to right,rgba(8,12,16,.75) 0%,rgba(8,12,16,.2) 60%,rgba(8,12,16,.5) 100%);
+      display:flex;align-items:center;padding:40px 32px;
+    }
+    @media(max-width:640px){
+      .spot-overlay{
+        background:linear-gradient(to top,rgba(8,12,16,.9) 0%,rgba(8,12,16,.4) 55%,rgba(8,12,16,.2) 100%);
+        align-items:flex-end;padding:28px 20px;
+      }
+    }
+    .spot-text{max-width:480px}
+    .spot-eyebrow{
+      font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;
+      letter-spacing:.28em;color:var(--gold);text-transform:uppercase;
+      margin-bottom:12px;display:flex;align-items:center;gap:10px;
+    }
+    .spot-eyebrow::before{content:'';display:block;width:20px;height:1px;background:var(--gold)}
+    .spot-ttl{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(38px,6vw,70px);line-height:.9;
+      margin-bottom:16px;
+    }
+    .spot-ttl span{color:var(--gold2)}
+    .spot-sub{
+      font-family:'Barlow Condensed',sans-serif;font-size:16px;
+      color:rgba(240,244,248,.75);line-height:1.6;margin-bottom:24px;
+    }
+    @media(max-width:640px){
+      .spot-text{max-width:100%}
+    }
+
+    /* ── EXITOS EXTRA GRID ── */
+    .exitos-extra{
+      margin-top:28px;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:8px;
+    }
+    .ecard-sm{
+      position:relative;overflow:hidden;
+      aspect-ratio:3/4;background:var(--dark2);
+    }
+    .ecard-sm img{
+      width:100%;height:100%;object-fit:cover;
+      object-position:center 15%;
+      transition:transform var(--dur-mid) var(--ease);
+      display:block;
+    }
+    .ecard-sm:hover img{transform:scale(1.07)}
+    .ecard-sm-ov{
+      position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(8,12,16,.88) 0%,transparent 55%);
+    }
+    .ecard-sm-badge{
+      position:absolute;bottom:10px;left:10px;right:10px;
+      display:inline-flex;align-items:center;gap:5px;
+      background:var(--gold);color:#fff;
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+      padding:3px 8px;
+    }
+    @media(max-width:640px){
+      .exitos-extra{grid-template-columns:repeat(2,1fr)}
+    }
+
+    /* ── BTN-WA MOBILE FULL WIDTH ── */
+    @media(max-width:640px){
+      .btn-wa{
+        width:100%;max-width:100%;
+        padding:16px 20px;font-size:19px;
+      }
+      .cta-right{align-items:stretch}
+    }
+
     /* ── PORTAL CTA ── */
     .pp-portal-cta{text-align:center;margin-top:52px;padding-top:40px;border-top:1px solid rgba(192,57,43,.12)}
     .pp-portal-sub{font-family:'Barlow Condensed',sans-serif;font-size:15px;color:var(--muted);margin-bottom:18px;letter-spacing:.04em}
@@ -1011,19 +1157,48 @@
   </div>
 </div>
 
-<!-- IDENTIDAD / MARCA -->
+<!-- IDENTIDAD / PRUEBA SOCIAL FOTO GRID -->
 <section id="identidad">
-  <div class="ident-bg"></div>
-  <div class="ident-overlay"></div>
-  <div class="container ident-c">
-    <img src="./imagen_institucional/publicidad/propuesta_logo_charly.png" alt="Charly Táctico TEDAX" class="ident-logo fade-up">
-    <div class="ident-divider"></div>
-    <div class="ident-text fade-up" style="transition-delay:.1s">
-      <div class="sec-eye">Academia Pre Policial · Tarapoto, San Martín</div>
-      <h2 class="ident-ttl">Charly Táctico TEDAX</h2>
-      <div class="ident-lema">Dios &nbsp;·&nbsp; Lealtad &nbsp;·&nbsp; Disciplina</div>
-      <p class="ident-desc">Somos la academia pre policial líder en Tarapoto y la región San Martín. Preparamos para el ingreso a la PNP, la escuela de suboficiales y todas las escuelas policiales del Perú. Formación académica integral, entrenamiento físico de élite y preparación psicológica con docentes especializados. Más de 60 ingresantes por ciclo respaldan nuestro método.</p>
+  <div class="ident-photo-grid fade-up">
+    <div class="ident-photo-cell">
+      <img src="./imagen_institucional/casos%20de%20exito/alumno-caso-exito.jpg" alt="Ingresante PNP Charly Táctico" loading="lazy">
+      <div class="ident-cell-overlay"></div>
+      <div class="ident-cell-stat">
+        <span class="ident-cell-num">+60</span>
+        <span class="ident-cell-lbl">Ingresantes por ciclo</span>
+      </div>
     </div>
+    <div class="ident-photo-cell">
+      <img src="./imagen_institucional/casos%20de%20exito/alumno-caso-exito1.jpg" alt="Cadete PNP Tarapoto" loading="lazy">
+      <div class="ident-cell-overlay"></div>
+      <div class="ident-cell-stat">
+        <span class="ident-cell-num">+80%</span>
+        <span class="ident-cell-lbl">Tasa de ingreso a la PNP</span>
+      </div>
+    </div>
+    <div class="ident-photo-cell">
+      <img src="./imagen_institucional/casos%20de%20exito/alumno-charly-tactico-caso-exito.jpg" alt="Alumno ingresante PNP Tarapoto" loading="lazy">
+      <div class="ident-cell-overlay"></div>
+      <div class="ident-cell-stat">
+        <span class="ident-cell-num">15</span>
+        <span class="ident-cell-lbl">Cursos académicos</span>
+      </div>
+    </div>
+    <div class="ident-photo-cell">
+      <img src="./imagen_institucional/casos%20de%20exito/caso-alumno-exito.jpg" alt="Caso de éxito academia policial Tarapoto" loading="lazy">
+      <div class="ident-cell-overlay"></div>
+      <div class="ident-cell-stat">
+        <span class="ident-cell-num">3</span>
+        <span class="ident-cell-lbl">Turnos disponibles</span>
+      </div>
+    </div>
+  </div>
+  <div class="ident-cta-strip">
+    <p class="ident-cta-txt">La academia pre policial <em>líder en Tarapoto</em> — Dios · Lealtad · Disciplina</p>
+    <a href="/gracias.html" class="btn-p">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Quiero Inscribirme
+    </a>
   </div>
 </section>
 
@@ -1334,6 +1509,42 @@
         </div>
       </div>
     </div>
+    <!-- Fotos adicionales ingresantes 2026 -->
+    <div class="exitos-extra fade-up">
+      <div class="ecard-sm">
+        <img src="./noticias/2026-06-11-ingresantes/img1.jpeg" alt="Ingresante PNP Tarapoto 2026" loading="lazy">
+        <div class="ecard-sm-ov"></div>
+        <span class="ecard-sm-badge">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+          Ingresante 2026
+        </span>
+      </div>
+      <div class="ecard-sm">
+        <img src="./noticias/2026-06-11-ingresantes/img2.jpeg" alt="Cadete PNP 2026 Charly Táctico" loading="lazy">
+        <div class="ecard-sm-ov"></div>
+        <span class="ecard-sm-badge">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+          Cadete PNP
+        </span>
+      </div>
+      <div class="ecard-sm">
+        <img src="./noticias/2026-06-11-ingresantes/img3.jpeg" alt="Alumno ingresante PNP San Martín 2026" loading="lazy">
+        <div class="ecard-sm-ov"></div>
+        <span class="ecard-sm-badge">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+          Ingresante 2026
+        </span>
+      </div>
+      <div class="ecard-sm">
+        <img src="./noticias/2026-06-11-ingresantes/img4.jpeg" alt="Nuevo cadete policial Tarapoto 2026" loading="lazy">
+        <div class="ecard-sm-ov"></div>
+        <span class="ecard-sm-badge">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+          Cadete PNP
+        </span>
+      </div>
+    </div>
+
     <div class="escuelas fade-up">
       <p class="esc-ttl">Nuestros ingresantes en las mejores escuelas PNP</p>
       <div class="esc-list">
@@ -1403,6 +1614,27 @@
       <div class="cer-pan"><img src="./nueva_imagenes_videos_ceremonia/foto_panoramica_de_alumnos_con_diploma_y_director2.jpeg" loading="lazy" alt="Egresados con director" class="lb" onclick="openLb(this)"></div>
       <div class="cer-pan"><img src="./nueva_imagenes_videos_ceremonia/foto_panoramica_de_alumnas_con_diploma_y_director2.jpeg" loading="lazy" alt="Alumnas egresadas" class="lb" onclick="openLb(this)"></div>
       <div class="cer-pan"><img src="./nueva_imagenes_videos_ceremonia/foto_compañerismo_en_actividad_extra_con_ingresantes.jpeg" loading="lazy" alt="Compañerismo con ingresantes" class="lb op-comp" onclick="openLb(this)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPOT PUBLICITARIO VIDEO -->
+<section id="spot-sec">
+  <div class="spot-wrap">
+    <video src="./spot_publicidad_v3.mp4"
+      autoplay muted loop playsinline preload="metadata"
+      poster="./imagen_institucional/compa%C3%B1erismo/imagen_de_fondo_principal.jpeg">
+    </video>
+    <div class="spot-overlay">
+      <div class="spot-text fade-up">
+        <div class="spot-eyebrow">Academia Pre Policial · Tarapoto</div>
+        <h2 class="spot-ttl">Tu carrera<br><span>empieza aquí</span></h2>
+        <p class="spot-sub">Preparación real para el ingreso a la PNP y escuela de suboficiales. +60 ingresantes por ciclo en la región San Martín.</p>
+        <a href="/gracias.html" class="btn-p">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Quiero Informes
+        </a>
+      </div>
     </div>
   </div>
 </section>
