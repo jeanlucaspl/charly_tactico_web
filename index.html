@@ -572,7 +572,9 @@
 
     /* ── ÉXITOS ── */
     #exitos{background:var(--dark)}
-    .exitos-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;flex-wrap:wrap;gap:24px}
+    .exitos-hd{margin-bottom:28px}
+    .exitos-stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;margin-bottom:40px}
+    @media(min-width:600px){.exitos-stats-grid{grid-template-columns:repeat(4,1fr)}}
     .exito-stat{
       background:#111;border:2px solid var(--gold);border-left:4px solid var(--gold);padding:22px 38px;text-align:center;
       clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);flex-shrink:0;
@@ -1184,9 +1186,24 @@
         <div class="sec-div fade-up"></div>
         <p class="fade-up" style="font-size:15px;color:var(--muted);max-width:420px;line-height:1.7">Cada foto es una familia que cumplió su sueño. Nuestros egresados ingresan a las principales escuelas PNP de la región.</p>
       </div>
-      <div class="exito-stat fade-up">
+    </div>
+    <!-- Stats strip -->
+    <div class="fade-up exitos-stats-grid">
+      <div class="exito-stat" style="padding:18px 12px">
         <span class="esn">+60</span>
-        <span class="esl">Ingresantes a la PNP<br>por ciclo</span>
+        <span class="esl">Ingresantes<br>por ciclo</span>
+      </div>
+      <div class="exito-stat" style="padding:18px 12px;border-color:var(--gold2);border-left-color:var(--gold2)">
+        <span class="esn" style="color:var(--gold2)">+80%</span>
+        <span class="esl">Tasa de<br>ingreso PNP</span>
+      </div>
+      <div class="exito-stat" style="padding:18px 12px">
+        <span class="esn">15</span>
+        <span class="esl">Cursos<br>académicos</span>
+      </div>
+      <div class="exito-stat" style="padding:18px 12px">
+        <span class="esn">3</span>
+        <span class="esl">Turnos<br>disponibles</span>
       </div>
     </div>
     <div class="egrid">
