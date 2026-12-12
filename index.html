@@ -919,7 +919,7 @@
       background:var(--dark2);
     }
     .ident-photo-cell img{
-      width:100%;height:100%;object-fit:cover;
+      width:100%;height:100%;object-fit:cover;object-position:top center;
       transition:transform .6s var(--ease);
       display:block;
     }
@@ -1105,7 +1105,6 @@
 
 <!-- NAV -->
 <nav id="main-nav">
-  <a href="#hero" class="nav-logo"></a>
   <div class="nav-mobile-btns">
     <a href="#noticias" class="nav-mob-btn">Noticias</a>
     <a href="https://portal.charlytacticotedax.com/" target="_blank" rel="noopener" class="nav-mob-btn nav-mob-intranet">Intranet</a>
@@ -1233,16 +1232,16 @@
   <!-- Foto wall: 5 imágenes nuevas, sin texto -->
   <div style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:3px">
     <div style="grid-column:1/3;grid-row:1/2;overflow:hidden;aspect-ratio:16/9">
-      <img src="./nuevo_contenido/aula-docente.jpeg" alt="Alumnos en aula academia pre policial Tarapoto" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;filter:grayscale(10%)" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+      <img src="./nuevo_contenido/aula-docente.jpeg" alt="Alumnos en aula academia pre policial Tarapoto" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;transition:transform .4s;filter:grayscale(10%)" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
     </div>
-    <div style="grid-column:3/4;grid-row:1/2;overflow:hidden;aspect-ratio:9/16">
-      <img src="./nuevo_contenido/bandera-companerismo.jpeg" alt="Compañerismo academia Charly Táctico TEDAX" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+    <div style="grid-column:3/4;grid-row:1/2;overflow:hidden">
+      <img src="./nuevo_contenido/bandera-companerismo.jpeg" alt="Compañerismo academia Charly Táctico TEDAX" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .4s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
     </div>
     <div style="grid-column:1/2;overflow:hidden;aspect-ratio:1">
       <img src="./nuevo_contenido/atletismo-medallas-duo.jpeg" alt="Alumnos con medallas atletismo PNP Tarapoto" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
     </div>
     <div style="grid-column:2/3;overflow:hidden;aspect-ratio:1">
-      <img src="./nuevo_contenido/entrenamiento-nocturno.jpeg" alt="Entrenamiento nocturno academia policial Tarapoto" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+      <img src="./nuevo_contenido/entrenamiento-nocturno.jpeg" alt="Entrenamiento nocturno academia policial Tarapoto" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .4s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
     </div>
     <div style="grid-column:3/4;overflow:hidden;aspect-ratio:1">
       <img src="./nuevo_contenido/atletismo-medallas-grupo.jpeg" alt="Grupo de alumnos con medallas atletismo" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
