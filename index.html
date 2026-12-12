@@ -501,13 +501,13 @@
       display:flex;align-items:center;gap:10px;
     }
     .cgrid{
-      display:grid;grid-template-columns:1fr;gap:0;
+      display:grid;grid-template-columns:1fr 1fr;gap:0;
       padding:8px 0;
     }
     .cc{
       background:transparent;border:none;border-left:none;
-      padding:10px 20px;
-      font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:500;
+      padding:8px 14px;
+      font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:500;
       color:rgba(240,244,248,.8);
       display:flex;align-items:center;gap:12px;
       border-bottom:1px solid rgba(192,57,43,.05);
@@ -1711,6 +1711,7 @@
     <div class="sec-eye fade-up">Vida en la academia</div>
     <h2 class="sec-ttl fade-up">Más que una academia —<br>una familia táctica</h2>
     <div class="sec-div fade-up"></div>
+    <p class="fade-up" style="font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:8px">Mantén presionado para pausar · Toca una foto para verla</p>
   </div>
 
   <div class="reel-double">
@@ -2133,6 +2134,28 @@ function openVidModal(src) {
   mv.addEventListener('touchmove',  onTouchMove,  {passive:false});
   mv.addEventListener('touchend',   onDblTap,     {passive:true});
 }
+
+// ── GALERÍA REEL: pausar al tocar + lightbox ──
+(function(){
+  // Click/tap en fotos reales (no duplicados aria-hidden)
+  document.querySelectorAll('.reel-land:not([aria-hidden="true"]) img, .reel-port:not([aria-hidden="true"]) img').forEach(img => {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', () => openLb(img));
+  });
+
+  // Pausa al tocar la fila, reanuda 1.5s después de soltar
+  document.querySelectorAll('.reel-row').forEach(row => {
+    const tracks = row.querySelectorAll('.reel-track');
+    let resume;
+    row.addEventListener('touchstart', () => {
+      clearTimeout(resume);
+      tracks.forEach(t => t.style.animationPlayState = 'paused');
+    }, {passive:true});
+    row.addEventListener('touchend', () => {
+      resume = setTimeout(() => tracks.forEach(t => t.style.animationPlayState = 'running'), 1800);
+    }, {passive:true});
+  });
+})();
 
 function closeVidModal() {
   const modal = document.getElementById('vid-modal');
