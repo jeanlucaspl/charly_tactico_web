@@ -2135,6 +2135,32 @@ function openVidModal(src) {
   mv.addEventListener('touchend',   onDblTap,     {passive:true});
 }
 
+// ── EXITOS: lightbox en fotos pequeñas ──
+document.querySelectorAll('.ecard-sm img').forEach(img => {
+  img.style.cursor = 'zoom-in';
+  img.addEventListener('click', () => openLb(img));
+});
+
+// ── VIDEOS VN: auto-mute cuando salen del viewport ──
+(function(){
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) {
+        const vid = entry.target;
+        if (!vid.muted) {
+          vid.muted = true;
+          const btn = vid.closest('.vn-vid-wrap')?.querySelector('.vn-vol-btn');
+          if (btn) {
+            btn.querySelector('.ico-m').style.display = '';
+            btn.querySelector('.ico-s').style.display = 'none';
+          }
+        }
+      }
+    });
+  }, {threshold: 0.2});
+  document.querySelectorAll('.vn-vid').forEach(v => obs.observe(v));
+})();
+
 // ── GALERÍA REEL: pausar al tocar + lightbox ──
 (function(){
   // Click/tap en fotos reales (no duplicados aria-hidden)
