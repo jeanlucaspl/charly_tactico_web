@@ -324,11 +324,23 @@
     @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}55%{transform:translateX(-50%) translateY(9px)}}
     .hero-arrow svg{width:26px;opacity:.4}
     @media(max-width:900px){
-      .hero-panel{width:100%;clip-path:none;padding:120px 24px 80px;background:rgba(6,9,17,.78)}
-      .hero-year-deco{font-size:clamp(80px,20vw,140px);opacity:.5}
+      /* Fotos visibles en la mitad superior — sin bloqueo oscuro */
+      #hero{align-items:flex-end}
+      .hero-slide{
+        filter:brightness(.6);   /* más luminoso, sin grayscale */
+        background-position:top center !important; /* caras visibles */
+      }
+      .hero-panel{
+        width:100%;clip-path:none;
+        min-height:auto;
+        padding:48px 24px 70px;
+        /* gradiente: transparente arriba → oscuro abajo */
+        background:linear-gradient(to bottom,transparent 0%,rgba(6,9,17,.97) 18%);
+      }
+      .hero-year-deco{font-size:clamp(80px,20vw,140px);opacity:.35;bottom:60px;top:auto}
     }
     @media(max-width:520px){
-      .hero-panel{padding:110px 20px 70px}
+      .hero-panel{padding:44px 20px 64px}
       .hero-btns{flex-direction:column}
       .btn-p,.btn-s{width:100%;max-width:320px;justify-content:center}
     }
