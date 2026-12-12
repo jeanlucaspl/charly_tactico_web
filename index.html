@@ -324,27 +324,28 @@
     @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}55%{transform:translateX(-50%) translateY(9px)}}
     .hero-arrow svg{width:26px;opacity:.4}
     @media(max-width:900px){
-      /* Layout columna: foto arriba, texto abajo */
-      #hero{align-items:stretch;flex-direction:column}
+      #hero{align-items:stretch;flex-direction:row} /* reset */
+      /* En mobile: foto portrait de estudiantes, más visible */
       .hero-slide{
-        filter:brightness(.65);
-        background-position:top center !important;
+        filter:brightness(.55);
+        background-position:center !important;
       }
-      /* Espacio vacío transparente arriba — se ven las fotos */
-      #hero::before{
-        content:'';display:block;
-        flex:0 0 42vh;min-height:200px;
+      /* Primera slide reemplazada por foto portrait en mobile */
+      .hero-slide:nth-child(1){
+        background-image:url('./imagen_institucional/sentido_de_pertenencia/WhatsApp%20Image%202026-05-15%20at%2000.00.47%20%283%29.jpeg') !important;
+        background-position:center bottom !important;
       }
+      /* Panel semi-transparente — foto visible detrás del texto */
       .hero-panel{
         width:100%;clip-path:none;
-        min-height:auto;
-        padding:32px 24px 70px;
-        background:rgba(6,9,17,.97); /* bloque sólido oscuro */
+        min-height:100vh;
+        padding:120px 24px 80px;
+        background:rgba(6,9,17,.68);
       }
-      .hero-year-deco{display:none}
+      .hero-year-deco{font-size:clamp(80px,20vw,140px);opacity:.3}
     }
     @media(max-width:520px){
-      .hero-panel{padding:28px 20px 64px}
+      .hero-panel{padding:110px 20px 70px}
       .hero-btns{flex-direction:column}
       .btn-p,.btn-s{width:100%;max-width:320px;justify-content:center}
     }
