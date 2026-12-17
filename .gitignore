@@ -1,0 +1,23 @@
+# Videos
+*.mp4
+*.avi
+*.mov
+*.mkv
+video_publicidad
+
+# Audio
+*.mp3
+*.wav
+*.ogg
+
+# Documentos pesados
+*.pdf
+*.docx
+*.cube
+
+# Scripts locales
+generar_voz.sh
+
+# OS
+.DS_Store
+Thumbs.db
