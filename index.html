@@ -203,6 +203,8 @@
     .anuncio-bar strong{font-size:15px;letter-spacing:.06em}
     .anuncio-bar a{color:#fff;text-decoration:none;background:rgba(255,255,255,.2);padding:3px 12px;border-radius:2px;white-space:nowrap}
     .anuncio-bar a:hover{background:rgba(255,255,255,.35)}
+    .anuncio-badge{background:#fff;color:#c0392b;font-weight:800;font-size:11px;letter-spacing:.08em;padding:2px 8px;border-radius:2px;text-transform:uppercase;white-space:nowrap}
+    @media(max-width:520px){.anuncio-sep{display:none}}
     nav{
       position:fixed;top:36px;left:0;right:0;z-index:1000;
       background:rgba(8,12,16,.95);backdrop-filter:blur(10px);
@@ -1159,9 +1161,10 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 
 <!-- ANUNCIO INICIO DE CLASES -->
 <div class="anuncio-bar" role="banner">
-  <span>🗓️ <strong>INICIO DE CLASES: 4 DE ENERO</strong> — Ciclo 2027-I</span>
-  <span>·</span>
-  <span>VACANTES LIMITADAS — ¡Inscripciones abiertas!</span>
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;opacity:.95"><path d="M18 4.5v15a1.5 1.5 0 0 1-2.56 1.06L10.5 15.5H6a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h4.5l4.94-5.06A1.5 1.5 0 0 1 18 4.5zM21 8.5a1 1 0 0 1 1 1v5a1 1 0 0 1-2 0v-5a1 1 0 0 1 1-1z"/></svg>
+  <span><strong>INICIO DE CLASES: 4 DE ENERO</strong> — Ciclo 2027-I</span>
+  <span class="anuncio-sep">·</span>
+  <span class="anuncio-badge">VACANTES LIMITADAS</span>
   <a href="/gracias.html">Inscribirme ahora →</a>
 </div>
 
