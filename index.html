@@ -198,13 +198,19 @@
     a{color:inherit;text-decoration:none}
     img{display:block;max-width:100%}
 
+    /* ── ANUNCIO ── */
+    .anuncio-bar{position:fixed;top:0;left:0;right:0;z-index:1001;background:#c0392b;color:#fff;text-align:center;padding:6px 16px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;overflow:hidden}
+    .anuncio-fecha{font-size:17px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+    .anuncio-fecha em{font-style:normal;background:#fff;color:#c0392b;padding:1px 7px;margin-left:4px;border-radius:2px}
+    .anuncio-bar a{color:#fff;text-decoration:none;background:rgba(255,255,255,.22);padding:3px 12px;border-radius:2px;white-space:nowrap;flex-shrink:0}
+    .anuncio-bar a:hover{background:rgba(255,255,255,.38)}
+    .anuncio-sep{opacity:.5}
+    @media(max-width:600px){
+      .anuncio-bar{flex-direction:column;gap:3px;padding:6px 12px;white-space:normal}
+      .anuncio-sub{display:none}
+      .anuncio-sep{display:none}
+    }
     /* ── NAV ── */
-    .anuncio-bar{position:fixed;top:0;left:0;right:0;z-index:1001;background:#c0392b;color:#fff;text-align:center;padding:7px 16px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
-    .anuncio-bar strong{font-size:15px;letter-spacing:.06em}
-    .anuncio-bar a{color:#fff;text-decoration:none;background:rgba(255,255,255,.2);padding:3px 12px;border-radius:2px;white-space:nowrap}
-    .anuncio-bar a:hover{background:rgba(255,255,255,.35)}
-    .anuncio-badge{background:#fff;color:#c0392b;font-weight:800;font-size:11px;letter-spacing:.08em;padding:2px 8px;border-radius:2px;text-transform:uppercase;white-space:nowrap}
-    @media(max-width:520px){.anuncio-sep{display:none}}
     nav{
       position:fixed;top:36px;left:0;right:0;z-index:1000;
       background:rgba(8,12,16,.95);backdrop-filter:blur(10px);
@@ -784,11 +790,9 @@
       .ident-ttl{font-size:clamp(28px,7vw,44px)}
       .btn-sound{font-size:15px;padding:11px 20px}
     }
-    @media(max-width:520px){
-      .anuncio-bar{font-size:12px;padding:6px 12px;gap:6px}
-      .anuncio-bar span:nth-child(2){display:none}
-      nav{top:56px}
-      #hero{padding-top:56px}
+    @media(max-width:600px){
+      nav{top:52px}
+      #hero{padding-top:52px}
     }
     @media(max-width:520px){
       .egrid{grid-template-columns:1fr}
@@ -1161,11 +1165,11 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 
 <!-- ANUNCIO INICIO DE CLASES -->
 <div class="anuncio-bar" role="banner">
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;opacity:.95"><path d="M18 4.5v15a1.5 1.5 0 0 1-2.56 1.06L10.5 15.5H6a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h4.5l4.94-5.06A1.5 1.5 0 0 1 18 4.5zM21 8.5a1 1 0 0 1 1 1v5a1 1 0 0 1-2 0v-5a1 1 0 0 1 1-1z"/></svg>
-  <span><strong>INICIO DE CLASES: 4 DE ENERO</strong> — Ciclo 2027-I</span>
+  <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M18 4.5v15a1.5 1.5 0 0 1-2.56 1.06L10.5 15.5H6a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h4.5l4.94-5.06A1.5 1.5 0 0 1 18 4.5zM21 8.5a1 1 0 0 1 1 1v5a1 1 0 0 1-2 0v-5a1 1 0 0 1 1-1z"/></svg>
+  <span class="anuncio-fecha">INICIO DE CLASES: <em>4 DE ENERO</em></span>
   <span class="anuncio-sep">·</span>
-  <span class="anuncio-badge">VACANTES LIMITADAS</span>
-  <a href="/gracias.html">Inscribirme ahora →</a>
+  <span class="anuncio-sub">CICLO 2027-I · VACANTES LIMITADAS</span>
+  <a href="/gracias.html">Inscribirme →</a>
 </div>
 
 <!-- LOADER -->
