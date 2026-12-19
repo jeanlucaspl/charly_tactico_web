@@ -199,8 +199,12 @@
     img{display:block;max-width:100%}
 
     /* ── NAV ── */
+    .anuncio-bar{position:fixed;top:0;left:0;right:0;z-index:1001;background:#c0392b;color:#fff;text-align:center;padding:7px 16px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+    .anuncio-bar strong{font-size:15px;letter-spacing:.06em}
+    .anuncio-bar a{color:#fff;text-decoration:none;background:rgba(255,255,255,.2);padding:3px 12px;border-radius:2px;white-space:nowrap}
+    .anuncio-bar a:hover{background:rgba(255,255,255,.35)}
     nav{
-      position:fixed;top:0;left:0;right:0;z-index:1000;
+      position:fixed;top:36px;left:0;right:0;z-index:1000;
       background:rgba(8,12,16,.95);backdrop-filter:blur(10px);
       border-bottom:1px solid rgba(192,57,43,.18);
       padding:10px 32px;display:flex;align-items:center;justify-content:space-between;
@@ -235,7 +239,7 @@
     .btn-nav--outline:hover{background:rgba(192,57,43,.1)!important;color:var(--gold)!important}
 
     /* ── HERO ── */
-    #hero{min-height:100vh;position:relative;display:flex;align-items:stretch;overflow:hidden}
+    #hero{min-height:100vh;position:relative;display:flex;align-items:stretch;overflow:hidden;padding-top:36px}
 
     /* Slider de fondo */
     .hero-slides{position:absolute;inset:0;z-index:0}
@@ -779,6 +783,12 @@
       .btn-sound{font-size:15px;padding:11px 20px}
     }
     @media(max-width:520px){
+      .anuncio-bar{font-size:12px;padding:6px 12px;gap:6px}
+      .anuncio-bar span:nth-child(2){display:none}
+      nav{top:56px}
+      #hero{padding-top:56px}
+    }
+    @media(max-width:520px){
       .egrid{grid-template-columns:1fr}
       section{padding:56px 16px}
       .hero-btns{flex-direction:column;align-items:center}
@@ -1146,6 +1156,14 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 <!-- End Google Tag Manager (noscript) -->
 
 <a href="#hero" class="skip-link">Saltar al contenido principal</a>
+
+<!-- ANUNCIO INICIO DE CLASES -->
+<div class="anuncio-bar" role="banner">
+  <span>🗓️ <strong>INICIO DE CLASES: 4 DE ENERO</strong> — Ciclo 2027-I</span>
+  <span>·</span>
+  <span>VACANTES LIMITADAS — ¡Inscripciones abiertas!</span>
+  <a href="/gracias.html">Inscribirme ahora →</a>
+</div>
 
 <!-- LOADER -->
 <div id="page-loader">

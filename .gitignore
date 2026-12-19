@@ -21,3 +21,4 @@ generar_voz.sh
 # OS
 .DS_Store
 Thumbs.db
+.vercel
