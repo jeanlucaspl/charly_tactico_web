@@ -791,8 +791,8 @@
       .btn-sound{font-size:15px;padding:11px 20px}
     }
     @media(max-width:600px){
-      nav{top:92px}
-      #hero{padding-top:92px}
+      nav{top:96px}
+      #hero{padding-top:96px}
     }
     @media(max-width:520px){
       .egrid{grid-template-columns:1fr}
@@ -2131,6 +2131,21 @@ const io = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.15 });
 document.querySelectorAll('.fade-up, [data-target]').forEach(el => io.observe(el));
+
+// Ajusta nav y hero según altura real de la barra de anuncio
+(function(){
+  const bar = document.querySelector('.anuncio-bar');
+  const nav = document.querySelector('nav');
+  const hero = document.getElementById('hero');
+  if(!bar || !nav) return;
+  function ajustar(){
+    const h = Math.ceil(bar.getBoundingClientRect().height);
+    nav.style.top = h + 'px';
+    if(hero) hero.style.paddingTop = h + 'px';
+  }
+  ajustar();
+  window.addEventListener('resize', ajustar);
+})();
 
 // Lazy load videos — sólo se descargan cuando entran al viewport
 const videoIO = new IntersectionObserver(entries => {
