@@ -1853,11 +1853,12 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     <h2 class="sec-ttl fade-up">Noticias</h2>
     <div class="sec-div fade-up"></div>
     <div class="not-filtros fade-up">
-      <label>Filtrar:</label>
-      <select id="not-year" class="not-sel" onchange="filterNoticias()">
+      <label for="not-year">Año:</label>
+      <select id="not-year" class="not-sel" onchange="filterNoticias()" aria-label="Filtrar por año">
         <option value="">Todos los años</option>
       </select>
-      <select id="not-month" class="not-sel" onchange="filterNoticias()">
+      <label for="not-month">Mes:</label>
+      <select id="not-month" class="not-sel" onchange="filterNoticias()" aria-label="Filtrar por mes">
         <option value="">Todos los meses</option>
         <option value="01">Enero</option><option value="02">Febrero</option>
         <option value="03">Marzo</option><option value="04">Abril</option>
