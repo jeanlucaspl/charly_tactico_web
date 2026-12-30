@@ -1182,7 +1182,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 <!-- NAV -->
 <nav id="main-nav">
   <div class="nav-mobile-btns">
-    <a href="#noticias" class="nav-mob-btn">Noticias</a>
+    <a href="https://jeanlucaspl.github.io/charly_web_preguntas/" target="_blank" rel="noopener" class="nav-mob-btn" style="color:var(--gold);border-color:rgba(192,57,43,.4)">Simulador</a>
     <a href="https://portal.charlytacticotedax.com/" target="_blank" rel="noopener" class="nav-mob-btn nav-mob-intranet">Intranet</a>
   </div>
   <div class="nav-links">
@@ -1194,6 +1194,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     <a href="#galeria">Galería</a>
     <a href="#noticias">Noticias</a>
     <a href="#contacto">Contacto</a>
+    <a href="https://jeanlucaspl.github.io/charly_web_preguntas/" target="_blank" rel="noopener" class="btn-nav btn-nav--outline" style="color:var(--gold)!important;border-color:rgba(192,57,43,.5)">Simulador</a>
     <a href="https://portal.charlytacticotedax.com/" target="_blank" rel="noopener" class="btn-nav btn-nav--outline">Intranet</a>
     <a href="/gracias.html" class="btn-nav">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -1959,6 +1960,62 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 
     </div>
   </div>
+</section>
+
+<!-- SIMULADOR PROMO -->
+<section id="simulador-promo" style="background:var(--dark2);overflow:hidden">
+  <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-top:var(--space-7);padding-bottom:var(--space-7)">
+    <!-- Texto -->
+    <div class="fade-up">
+      <div class="sec-eye">Herramienta gratuita</div>
+      <h2 class="sec-ttl">Simulador<br>de Examen<br><span style="color:var(--gold)">Suboficiales PNP</span></h2>
+      <div class="sec-div"></div>
+      <p style="color:rgba(242,242,242,.65);font-size:var(--t-body);line-height:1.75;max-width:420px;margin-bottom:28px">
+        Practica con preguntas reales de exámenes anteriores. Matemáticas, razonamiento, cultura general y más. Cada pregunta incluye clave y desarrollo paso a paso.
+      </p>
+      <a href="https://jeanlucaspl.github.io/charly_web_preguntas/" target="_blank" rel="noopener" class="btn-p" style="display:inline-flex">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M8 5v14l11-7z"/></svg>
+        Ir al Simulador
+      </a>
+    </div>
+    <!-- Mock card -->
+    <div class="fade-up sim-mock-wrap">
+      <div class="sim-mock-card">
+        <div class="sim-mock-top">
+          <span class="sim-mock-counter">Pregunta 3<span>/10</span></span>
+          <span class="sim-mock-cat">Matemáticas</span>
+        </div>
+        <div class="sim-mock-bar"><div class="sim-mock-fill"></div></div>
+        <div class="sim-mock-enun">Si $x^2 - 7x + 12 = 0$, los valores de $x$ son:</div>
+        <div class="sim-mock-opts">
+          <div class="sim-mock-opt"><span>A</span><span>x = 2 y x = 6</span></div>
+          <div class="sim-mock-opt"><span>B</span><span>x = 1 y x = 12</span></div>
+          <div class="sim-mock-opt sim-mock-correct"><span>C</span><span>x = 3 y x = 4</span><span class="sim-mock-tick">✓</span></div>
+          <div class="sim-mock-opt"><span>D</span><span>x = −3 y x = −4</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <style>
+    @media(max-width:860px){
+      #simulador-promo .container{grid-template-columns:1fr}
+      .sim-mock-wrap{display:none}
+    }
+    .sim-mock-card{background:var(--dark);border:1px solid rgba(192,57,43,.18);padding:0;overflow:hidden}
+    .sim-mock-top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .sim-mock-counter{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.04em}
+    .sim-mock-counter span{font-family:'Barlow Condensed',sans-serif;font-size:14px;color:var(--muted);font-weight:600;margin-left:2px}
+    .sim-mock-cat{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);padding:4px 12px;border:1px solid rgba(192,57,43,.25)}
+    .sim-mock-bar{height:3px;background:var(--dark3)}
+    .sim-mock-fill{height:100%;width:30%;background:var(--gold)}
+    .sim-mock-enun{padding:22px 20px 18px;font-size:15px;line-height:1.75;color:var(--white)}
+    .sim-mock-opts{display:flex;flex-direction:column;gap:0;padding:0 20px 20px}
+    .sim-mock-opt{display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--dark3);border:1px solid transparent;font-size:14px;margin-bottom:7px}
+    .sim-mock-opt span:first-child{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--muted);width:18px;flex-shrink:0;line-height:1}
+    .sim-mock-correct{border-color:rgba(39,174,96,.35);background:rgba(39,174,96,.1)}
+    .sim-mock-correct span:first-child{color:#27ae60}
+    .sim-mock-tick{margin-left:auto;color:#27ae60;font-size:16px;flex-shrink:0}
+  </style>
 </section>
 
 <!-- CTA FUERTE -->
