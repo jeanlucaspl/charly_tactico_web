@@ -290,13 +290,97 @@
     .katex-display{margin:.4em 0!important;overflow-x:auto;overflow-y:hidden}
     .katex{font-size:1em!important}
 
-    /* ── RESPONSIVE ── */
-    @media(max-width:600px){
-      .quiz-body{padding:28px 16px}
-      .quiz-top{padding:12px 16px}
-      .results-score-block{gap:20px}
-      .results-circle{width:96px;height:96px}
-      .results-pct{font-size:30px}
+    /* ── TOUCH / ANDROID ── */
+    button,select,[role="listitem"]{
+      -webkit-tap-highlight-color:transparent;
+      touch-action:manipulation;
+    }
+
+    /* ── RESPONSIVE — 640px ── */
+    @media(max-width:640px){
+      /* Nav */
+      .sim-nav{padding:10px 16px}
+      .sim-nav-brand{font-size:15px}
+      .sim-nav-badge{display:none}
+      .sim-back{font-size:11px}
+
+      /* Config screen */
+      #screen-config{padding:28px 16px;justify-content:flex-start}
+      .config-title{font-size:clamp(34px,9vw,52px)}
+      .config-sub{font-size:14px;margin-bottom:24px}
+      .config-sep{margin-bottom:24px}
+
+      /* Selector área */
+      .config-select{font-size:16px;padding:14px 12px} /* 16px evita zoom automático en iOS/Android */
+
+      /* Botones cantidad — más compactos */
+      .qty-group{gap:8px;margin-bottom:28px}
+      .qty-lbl{
+        font-size:20px;
+        padding:12px 20px;
+        clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
+      }
+
+      /* Botón iniciar */
+      .btn-start{font-size:19px;padding:16px 24px}
+
+      /* Quiz top — evitar overflow */
+      .quiz-top{padding:10px 14px;gap:8px;flex-wrap:wrap}
+      .quiz-counter{font-size:22px}
+      .quiz-counter span{font-size:12px}
+      .quiz-cat{font-size:10px;padding:3px 8px;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .btn-finish-early{font-size:11px;padding:6px 12px;margin-left:auto}
+
+      /* Cuerpo quiz */
+      .quiz-body{padding:20px 14px}
+      .quiz-enunciado{font-size:15px;line-height:1.75}
+
+      /* Opciones — tap target mínimo 44px */
+      .quiz-opt{padding:13px 14px;gap:10px;min-height:44px}
+      .quiz-opt-l{font-size:17px;width:20px}
+
+      /* Botón siguiente — ancho completo */
+      .btn-next{
+        width:100%;justify-content:center;
+        font-size:17px;padding:16px 24px;
+        clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
+      }
+
+      /* Desarrollo */
+      .quiz-dev-wrap{padding:14px 14px}
+      .quiz-dev-body{font-size:13px}
+
+      /* Texto base */
+      .quiz-texto-base{padding:14px 14px}
+      .quiz-texto-base-body{font-size:13px;max-height:200px}
+
+      /* Resultados */
+      #screen-results{padding:28px 16px}
+      .results-score-block{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:28px}
+      .results-circle{width:88px;height:88px}
+      .results-pct{font-size:28px}
+      .results-text h2{font-size:clamp(26px,7vw,38px)}
+
+      /* Botones resultados — ancho completo */
+      .results-actions{flex-direction:column;gap:10px;margin-bottom:28px}
+      .btn-restart{width:100%;text-align:center;justify-content:center;padding:16px}
+      .btn-toggle-review{width:100%;padding:14px}
+
+      /* Revisión */
+      .review-item{padding:16px 14px}
+      .review-enunciado{font-size:14px}
+      .review-opt{font-size:13px;padding:8px 10px}
+      .review-dev{font-size:12px}
+    }
+
+    /* ── RESPONSIVE — 400px (pantallas muy pequeñas) ── */
+    @media(max-width:400px){
+      .config-title{font-size:34px}
+      .qty-lbl{font-size:18px;padding:11px 16px}
+      .quiz-enunciado{font-size:14px}
+      .quiz-opt{font-size:14px}
+      .results-pct{font-size:26px}
+      .results-circle{width:78px;height:78px}
     }
   </style>
 </head>
@@ -325,7 +409,7 @@
       <!-- Áreas disponibles -->
       <div style="margin-bottom:24px">
         <p style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:12px">¿Qué encontrarás?</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px">
           <div style="background:var(--dark3);border:1px solid rgba(255,255,255,.06);padding:11px 14px;border-radius:3px">
             <p style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;color:var(--white);margin-bottom:2px">Psicométrico</p>
             <p style="font-size:12px;color:var(--muted);line-height:1.4">Series, analogías, razonamiento espacial y abstracto</p>
