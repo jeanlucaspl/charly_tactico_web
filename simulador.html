@@ -290,6 +290,39 @@
     .katex-display{margin:.4em 0!important;overflow-x:auto;overflow-y:hidden}
     .katex{font-size:1em!important}
 
+    /* ── CONFIRM MODAL ── */
+    .sim-modal-bg{
+      position:fixed;inset:0;background:rgba(0,0,0,.72);
+      z-index:9000;display:flex;align-items:center;justify-content:center;
+      padding:20px;opacity:0;pointer-events:none;transition:opacity .2s;
+    }
+    .sim-modal-bg.open{opacity:1;pointer-events:all}
+    .sim-modal{
+      background:var(--dark2);border:1px solid rgba(192,57,43,.3);
+      width:100%;max-width:360px;padding:28px 24px;
+      transform:translateY(16px);transition:transform .2s;
+    }
+    .sim-modal-bg.open .sim-modal{transform:none}
+    .sim-modal-icon{font-size:28px;margin-bottom:12px}
+    .sim-modal-ttl{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.04em;margin-bottom:8px}
+    .sim-modal-msg{font-size:14px;color:rgba(242,242,242,.7);line-height:1.6;margin-bottom:24px}
+    .sim-modal-btns{display:flex;gap:10px;flex-direction:row-reverse}
+    .sim-modal-ok{
+      flex:1;background:var(--red);color:#fff;
+      font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.06em;
+      padding:13px 20px;border:none;cursor:pointer;
+      clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
+      transition:background .15s;
+    }
+    .sim-modal-ok:hover{background:var(--red2)}
+    .sim-modal-cancel{
+      flex:1;background:transparent;color:var(--muted);
+      font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+      padding:13px 20px;border:1px solid rgba(255,255,255,.1);cursor:pointer;
+      transition:all .15s;
+    }
+    .sim-modal-cancel:hover{border-color:rgba(255,255,255,.25);color:var(--white)}
+
     /* ── TOUCH / ANDROID ── */
     button,select,[role="listitem"]{
       -webkit-tap-highlight-color:transparent;
@@ -395,6 +428,19 @@
     <a href="./index.html" class="sim-back">← Volver al sitio</a>
   </div>
 </nav>
+
+<!-- Confirm modal -->
+<div id="sim-modal-bg" class="sim-modal-bg" role="dialog" aria-modal="true">
+  <div class="sim-modal">
+    <div class="sim-modal-icon">⚠️</div>
+    <div class="sim-modal-ttl" id="sim-modal-ttl"></div>
+    <div class="sim-modal-msg" id="sim-modal-msg"></div>
+    <div class="sim-modal-btns">
+      <button class="sim-modal-ok" id="sim-modal-ok">Finalizar</button>
+      <button class="sim-modal-cancel" id="sim-modal-cancel">Seguir</button>
+    </div>
+  </div>
+</div>
 
 <main id="main-content">
 
@@ -847,11 +893,37 @@ function nextQuestion() {
   }
 }
 
-function confirmFinish() {
+function simConfirm(title, msg) {
+  return new Promise(resolve => {
+    const bg  = document.getElementById('sim-modal-bg');
+    document.getElementById('sim-modal-ttl').textContent = title;
+    document.getElementById('sim-modal-msg').textContent = msg;
+    bg.classList.add('open');
+    const ok     = document.getElementById('sim-modal-ok');
+    const cancel = document.getElementById('sim-modal-cancel');
+    function cleanup(val) {
+      bg.classList.remove('open');
+      ok.removeEventListener('click', onOk);
+      cancel.removeEventListener('click', onCancel);
+      resolve(val);
+    }
+    function onOk()     { cleanup(true);  }
+    function onCancel() { cleanup(false); }
+    ok.addEventListener('click', onOk);
+    cancel.addEventListener('click', onCancel);
+    bg.addEventListener('click', e => { if (e.target === bg) cleanup(false); }, { once: true });
+  });
+}
+
+async function confirmFinish() {
   const answered  = userAnswers.filter(a => a.answered).length;
   const remaining = allQuestions.length - answered;
   if (remaining > 0) {
-    if (!confirm(`Tenés ${remaining} pregunta(s) sin responder. ¿Finalizar de todas formas?`)) return;
+    const ok = await simConfirm(
+      '¿Finalizar ahora?',
+      `Aún tenés ${remaining} pregunta${remaining > 1 ? 's' : ''} sin responder. Puedes continuar o terminar y ver tu resultado.`
+    );
+    if (!ok) return;
   }
   showResults();
 }
